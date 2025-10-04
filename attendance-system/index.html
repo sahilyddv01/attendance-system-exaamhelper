@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Attendance System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Online Attendance System</h1>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="students">Students</button>
+            <button class="tab-button" data-tab="teachers">Teachers</button>
+            <button class="tab-button" data-tab="attendance">Attendance</button>
+        </div>
+
+        <div class="tab-content active" id="students">
+            <h2>Student Details</h2>
+            <form id="studentForm">
+                <input type="text" id="studentName" placeholder="Student Name" required />
+                <input type="text" id="studentId" placeholder="Student ID" required />
+                <button type="button" id="startStudentCamera">Start Camera for Face Capture</button>
+                <button type="button" id="captureStudentFace" disabled>Capture Face</button>
+                <button type="submit" disabled id="addStudentBtn">Add Student</button>
+            </form>
+            <video id="studentVideo" autoplay muted style="display:none; width: 300px; border-radius: 10px; margin-top: 10px;"></video>
+            <ul id="studentList"></ul>
+        </div>
+
+        <div class="tab-content" id="teachers">
+            <h2>Teacher Details</h2>
+            <form id="teacherForm">
+                <input type="text" id="teacherName" placeholder="Teacher Name" required />
+                <input type="text" id="teacherId" placeholder="Teacher ID" required />
+                <button type="submit">Add Teacher</button>
+            </form>
+            <ul id="teacherList"></ul>
+        </div>
+
+        <div class="tab-content" id="attendance">
+            <h2>Take Attendance</h2>
+            <label for="selectStudent">Select Student:</label>
+            <select id="selectStudent">
+                <option value="">-- Select Student --</option>
+            </select>
+            <div class="attendance-section">
+                <video id="video" autoplay muted></video>
+                <canvas id="canvas" style="display:none;"></canvas>
+                <button id="startCamera">Start Camera</button>
+                <button id="takeAttendance" disabled>Take Attendance</button>
+                <p id="status">Status: Ready</p>
+            </div>
+            <div class="attendance-list">
+                <h2>Attendance Records</h2>
+                <ul id="records"></ul>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
